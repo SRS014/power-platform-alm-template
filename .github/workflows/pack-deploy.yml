@@ -14,7 +14,7 @@ jobs:
       SOLUTION: SRSServiceOrders
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: microsoft/powerplatform-actions/actions-install@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1
+      - uses: microsoft/powerplatform-actions/actions-install@0e44beb5424af932af47250a2568eba4c259e3d8 # v1.10.0
       - name: Pack managed
         uses: microsoft/powerplatform-actions/pack-solution@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1
         with:
