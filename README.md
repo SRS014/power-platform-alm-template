@@ -10,7 +10,7 @@ Part of a personal portfolio build: [srs014.github.io](https://srs014.github.io)
 | Workflow | Runs | What it does |
 | --- | --- | --- |
 | `who-am-i.yml` | Manually | Checks the service principal can connect to dev |
-| `export-unpack.yml` | Manually | Exports the solution unmanaged from dev, unpacks it into `solution/<name>/`, opens a pull request |
+| `export-unpack.yml` | Manually | Exports the solution from dev twice (unmanaged and managed), unpacks both into `solution/<name>/`, opens a pull request |
 | `pack-deploy.yml` | On merge to `main` touching `solution/`, or manually | Packs the solution as managed and imports it into the target |
 
 Actions are Microsoft's [GitHub Actions for Power Platform](https://learn.microsoft.com/power-platform/alm/devops-github-available-actions).
@@ -26,3 +26,7 @@ Actions are Microsoft's [GitHub Actions for Power Platform](https://learn.micros
 4. Run **Who am I**, then **Export and unpack solution**.
 
 Never commit a secret. The solution folder holds unpacked XML only.
+
+## Why it exports twice
+
+`pack-deploy.yml` packs the folder as **managed**. SolutionPackager can't turn an unmanaged export into a managed one ("the tool can't convert one type to another", Microsoft Learn: SolutionPackager tool). So `export-unpack.yml` exports both types and unpacks them with `solution-type: Both`. The first version of this template exported unmanaged only, and a local `pac solution pack --packagetype Managed` on that folder failed with "Solution package type did not match requested type".
